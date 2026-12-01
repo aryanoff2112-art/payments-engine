@@ -96,7 +96,7 @@ webhook worker: poll outbox (FOR UPDATE SKIP LOCKED, lease) -> signed POST -> ba
 reconciliation: SQL invariants over payments, ledger, balances and outbox
 ```
 
-Key decisions (and why):
+Key decisions (with reasoning):-
 
 - **Money is `BIGINT` minor units.** No floats anywhere.
 - **Postgres is the source of truth for idempotency**; `PRIMARY KEY (merchant_id, key)` is the real guard. Concurrent
@@ -145,7 +145,7 @@ Also: `fraud.test.ts`, `stateMachine.test.ts` (including raw-SQL illegal transit
 
 > **Status of the benchmark numbers.** The tables below were recorded by the *previous* `bench.ts`, which (a) waited a fixed
 > 1.5 s before counting, (b) did not capture the machine/config, and (c) ran without authentication. The harness has since
-> been fixed (see [`docs/BENCHMARKING.md`](docs/BENCHMARKING.md)): it drains deterministically, asserts an accounting
+> been fixed (see [`docs/BENCHMARKING.md`](docs/BENCHMARKING.md)):- it drains deterministically, asserts an accounting
 > invariant, uses real API keys, and writes an `environment` block into `docs/results/bench.json`. **The figures below have
 > not been regenerated with the new harness**; treat them as indicative until `npm run bench` is re-run. Authentication adds a
 > key lookup to every request, so expect slightly different throughput.
