@@ -175,7 +175,7 @@ Full table: `docs/results/test-and-coverage.txt`. CI enforces thresholds of 90/8
 | New payment, **one hot merchant** | 32 | 117.0 | 245 ms | 598 ms | 691 ms |
 | Replay of an already-processed key (Redis fast path) | 32 | 2,876 | 9 ms | 27 ms | 37 ms |
 
-What this shows:
+What this shows:-
 
 - A new payment is about a dozen queries in one transaction, so on a shared single core throughput saturates near
   100-135 req/s and latency at 32 connections is mostly queueing.
