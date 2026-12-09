@@ -1,4 +1,4 @@
-# Reliable Payments Processing Engine (a mini Stripe inspired backend)
+# Reliable Payments Processing Engine (mini Stripe inspired backend)
 
 A TypeScript-Node.js backend that is used to process **simulated** payments reliably:- idempotent requests, a double-entry
 ledger enforced by the database, a transactional outbox signed along with retried webhooks, a payment state machine,
